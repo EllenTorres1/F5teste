@@ -11,7 +11,7 @@ class ErroAvaliacao(ValueError):
 def _validar_nota(nota: float) -> None:
     if not isinstance(nota, (int, float)) or isinstance(nota, bool):
         raise ErroAvaliacao("A nota deve ser numérica.")
-    if nota < 0.5 or nota > 6.0:
+    if nota < 0.5 or nota > 5.0:
         raise ErroAvaliacao("A nota deve estar entre 0,5 e 5,0 estrelas.")
     if round(nota * 2) != nota * 2:
         raise ErroAvaliacao("A nota deve utilizar intervalos de 0,5 estrela.")
