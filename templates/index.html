@@ -1,21 +1,19 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rede Social Musical</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   {% set tipos = {'musica': 'Música', 'album': 'Álbum', 'artista': 'Artista'} %}
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-musica" viewBox="0 0 48 48"><path d="M17 34V10l23-5v24M17 17l23-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="11" cy="35" rx="8" ry="5.5" transform="rotate(-20 11 35)" fill="currentColor"/><ellipse cx="34" cy="30" rx="8" ry="5.5" transform="rotate(-20 34 30)" fill="currentColor"/></symbol>
-    <symbol id="icon-album" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor"/><g fill="none" stroke="var(--icon-paper, #f4ead8)" stroke-width="1.2" opacity=".72"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="12"/></g><circle cx="24" cy="24" r="7" fill="var(--icon-paper, #f4ead8)"/><circle cx="24" cy="24" r="2" fill="currentColor"/></symbol>
-    <symbol id="icon-artista" viewBox="0 0 48 48"><g transform="rotate(34 24 24)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="16" y="4" width="16" height="25" rx="8" fill="currentColor"/><path d="M11 20v3a13 13 0 0026 0v-3M24 36v8M16 44h16"/><path d="M18 12h12M18 17h12M18 22h12" stroke="var(--icon-paper, #f4ead8)" stroke-width="1.3"/></g></symbol>
+    <symbol id="icon-musica" viewBox="0 0 48 48"><path d="M17 34V10l23-5v24M17 17l23-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="11" cy="35" rx="8" ry="5.5" transform="rotate(-20 11 35)" fill="currentColor"></ellipse><ellipse cx="34" cy="30" rx="8" ry="5.5" transform="rotate(-20 34 30)" fill="currentColor"></ellipse></symbol>
+    <symbol id="icon-album" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor"></circle><g fill="none" stroke="var(--icon-paper, #f4ead8)" stroke-width="1.2" opacity=".72"><circle cx="24" cy="24" r="16"></circle><circle cx="24" cy="24" r="12"></circle></g><circle cx="24" cy="24" r="7" fill="var(--icon-paper, #f4ead8)"></circle><circle cx="24" cy="24" r="2" fill="currentColor"></circle></symbol>
+    <symbol id="icon-artista" viewBox="0 0 48 48"><g transform="rotate(34 24 24)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="16" y="4" width="16" height="25" rx="8" fill="currentColor"></rect><path d="M11 20v3a13 13 0 0026 0v-3M24 36v8M16 44h16"></path><path d="M18 12h12M18 17h12M18 22h12" stroke="var(--icon-paper, #f4ead8)" stroke-width="1.3"></path></g></symbol>
   </svg>
   <div class="container">
     <header class="masthead">
-      <a href="{{ url_for('index') }}" class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-album"/></svg></span><span>Teste<span class="brand-accent"> musical.</span></span></a>
+      <a href="{{ url_for('index') }}" class="brand"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-album"></use></svg></span><span>rede social<span class="brand-accent"> musical.</span></span></a>
       <div class="user"><span class="user-avatar" aria-hidden="true">{{ usuario.nome_usuario[0]|upper }}</span><span><small>MEU PERFIL</small><strong>@{{ usuario.nome_usuario }}</strong></span></div>
     </header>
     <section class="hero" aria-labelledby="hero-title">
@@ -29,7 +27,7 @@
         <div class="collage-grid"></div>
         <div class="record-sleeve"><span>SIDE A / 33 RPM</span><div class="sleeve-lines"></div><b>good<br>sounds.</b><small>THE MUSIC COLLECTION</small></div>
         <div class="vinyl"><div class="vinyl-label"><span>PLAY<br>ON</span><i></i></div></div>
-        <div class="note-sticker"><svg><use href="#icon-musica"/></svg></div>
+        <div class="note-sticker"><svg><use href="#icon-musica"></use></svg></div>
         <span class="spark spark-one">✧</span><span class="spark spark-two">✴</span>
         <div class="paper-tag">made of music ♡</div>
       </div>
@@ -48,7 +46,7 @@
         <div class="grid-catalogo">
           {% for item in catalogo %}
             <article class="item-catalogo">
-              <div class="cover cover-{{ loop.index }}"><span class="cover-number">0{{ loop.index }} /</span><svg aria-hidden="true"><use href="#icon-{{ item.tipo }}"/></svg><span class="cover-star" aria-hidden="true">✧</span></div>
+              <div class="cover cover-{{ loop.index }}"><span class="cover-number">0{{ loop.index }} /</span><svg aria-hidden="true"><use href="#icon-{{ item.tipo }}"></use></svg><span class="cover-star" aria-hidden="true">✧</span></div>
               <div class="item-details"><span class="badge">{{ tipos.get(item.tipo, item.tipo) }}</span><h3>{{ item.nome }}</h3><div class="media-row"><span><span class="rating-star" aria-hidden="true">★</span> <strong>{{ '%.1f'|format(item.media)|replace('.', ',') }}</strong><small> / 5,0</small></span><span class="media-label">MÉDIA</span></div></div>
             </article>
           {% endfor %}
@@ -59,18 +57,18 @@
           <div class="section-heading"><div><span class="section-kicker">02 / DEIXE SUA MARCA</span><h2 id="avaliar-titulo">Nova avaliação<span>.</span></h2><p>Que nota essa faixa merece?</p></div><span class="doodle" aria-hidden="true">✎</span></div>
           <form action="{{ url_for('avaliar') }}" method="POST">
             <label for="id_conteudo">Música, álbum ou artista</label>
-            <select id="id_conteudo" name="id_conteudo" required>
+            <select id="id_conteudo" name="id_conteudo" required="">
               {% for item in catalogo %}<option value="{{ item.id_externo }}">{{ item.nome }} — {{ tipos.get(item.tipo, item.tipo) }}</option>{% endfor %}
             </select>
-            <fieldset class="rating-field"><legend>Nota (1 a 5 estrelas)</legend>
-              <div class="estrelas-box" role="group" aria-label="Escolha de 1 a 5 estrelas">
-                {% for n in range(1, 6) %}<button type="button" class="estrela-btn" data-valor="{{ n }}.0" aria-label="{{ n }} {{ 'estrela' if n == 1 else 'estrelas' }}" aria-pressed="false">★</button>{% endfor %}
+            <fieldset class="rating-field"><legend>Nota (0,5 a 5 estrelas)</legend>
+              <div class="estrelas-box" role="group" aria-label="Escolha de 0,5 a 5 estrelas; clique na metade esquerda ou direita da estrela">
+                {% for n in range(1, 6) %}<button type="button" class="estrela-btn" data-valor="{{ n }}.0" aria-label="{{ n }} {{ 'estrela' if n == 1 else 'estrelas' }}" aria-pressed="false" title="Metade esquerda: meia estrela; direita: estrela inteira">★</button>{% endfor %}
                 <span id="nota-texto" class="nota-indicador" aria-live="polite">5,0 / 5,0</span>
               </div>
-              <input type="hidden" id="nota" name="nota" value="5.0" />
+              <input type="hidden" id="nota" name="nota" value="5.0">
             </fieldset>
             <label for="titulo_resenha">Título da resenha <span class="optional">opcional</span></label>
-            <input id="titulo_resenha" name="titulo_resenha" type="text" placeholder="Ex.: Uma música para guardar" />
+            <input id="titulo_resenha" name="titulo_resenha" type="text" placeholder="Ex.: Uma música para guardar">
             <label for="texto_resenha">Resenha <span class="optional">opcional</span></label>
             <textarea id="texto_resenha" name="texto_resenha" rows="4" placeholder="O que essa música te fez sentir?"></textarea>
             <button class="submit-btn" type="submit">Publicar avaliação <span aria-hidden="true">↗</span></button>
@@ -82,7 +80,7 @@
             <div class="review-list">
               {% for av in avaliacoes %}
                 <article class="avaliacao-item">
-                  <div class="review-top"><span class="review-icon"><svg aria-hidden="true"><use href="#icon-{{ av.tipo_conteudo.value }}"/></svg></span><div class="review-title"><span class="badge">{{ tipos.get(av.tipo_conteudo.value, av.tipo_conteudo.value) }}</span><h3>{{ nomes_por_id.get(av.id_conteudo_musical, av.id_conteudo_musical) }}</h3></div><span class="review-rating"><span aria-hidden="true">★</span> {{ '%.1f'|format(av.nota)|replace('.', ',') }}</span></div>
+                  <div class="review-top"><span class="review-icon"><svg aria-hidden="true"><use href="#icon-{{ av.tipo_conteudo.value }}"></use></svg></span><div class="review-title"><span class="badge">{{ tipos.get(av.tipo_conteudo.value, av.tipo_conteudo.value) }}</span><h3>{{ nomes_por_id.get(av.id_conteudo_musical, av.id_conteudo_musical) }}</h3></div><span class="review-rating"><span aria-hidden="true">★</span> {{ '%.1f'|format(av.nota)|replace('.', ',') }}</span></div>
                   {% if av.titulo_resenha %}<h4>{{ av.titulo_resenha }}</h4>{% endif %}
                   {% if av.texto_resenha %}<p>{{ av.texto_resenha }}</p>{% endif %}
                   <time datetime="{{ av.data_avaliacao.isoformat() }}">{{ av.data_avaliacao.strftime('%d/%m/%Y') }}</time>
@@ -90,7 +88,7 @@
               {% endfor %}
             </div>
           {% else %}
-            <div class="empty-state"><div class="empty-record" aria-hidden="true"><svg><use href="#icon-album"/></svg><span>✧</span></div><h3>O silêncio antes da primeira faixa.</h3><p>Ainda não há avaliações. Registre a primeira e comece a escrever sua história musical.</p><a href="#nova-avaliacao">Comece por aqui ↗</a></div>
+            <div class="empty-state"><div class="empty-record" aria-hidden="true"><svg><use href="#icon-album"></use></svg><span>✧</span></div><h3>O silêncio antes da primeira faixa.</h3><p>Ainda não há avaliações. Registre a primeira e comece a escrever sua história musical.</p><a href="#nova-avaliacao">Comece por aqui ↗</a></div>
           {% endif %}
         </section>
       </div>
@@ -106,21 +104,37 @@
       botoesEstrela.forEach((btn) => {
         const v = Number(btn.dataset.valor);
         btn.classList.toggle('ativa', v <= valor);
-        btn.setAttribute('aria-pressed', String(v === notaSelecionada));
+        const meia = v - 0.5 === valor;
+        btn.style.backgroundImage = meia ? 'linear-gradient(to right, var(--purple) 50%, #d3c8ce 50%)' : '';
+        btn.style.backgroundClip = meia ? 'text' : '';
+        btn.style.webkitBackgroundClip = meia ? 'text' : '';
+        btn.style.webkitTextFillColor = meia ? 'transparent' : '';
+        btn.setAttribute('aria-pressed', String(v === notaSelecionada || v - 0.5 === notaSelecionada));
       });
       textoNota.textContent = `${valor.toFixed(1).replace('.', ',')} / 5,0`;
     }
     botoesEstrela.forEach((btn) => {
       const valor = Number(btn.dataset.valor);
-      btn.addEventListener('mouseenter', () => pintarEstrelas(valor));
-      btn.addEventListener('click', () => {
-        notaSelecionada = valor;
-        inputNota.value = valor.toFixed(1);
+      function valorDoClique(evento) {
+        const rect = btn.getBoundingClientRect();
+        return evento.clientX < rect.left + rect.width / 2 ? valor - 0.5 : valor;
+      }
+      function selecionar(nota) {
+        notaSelecionada = nota;
+        inputNota.value = nota.toFixed(1);
         pintarEstrelas(notaSelecionada);
+      }
+      btn.addEventListener('mousemove', (evento) => pintarEstrelas(valorDoClique(evento)));
+      btn.addEventListener('click', (evento) => selecionar(evento.detail === 0 ? valor : valorDoClique(evento)));
+      btn.addEventListener('keydown', (evento) => {
+        if (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight') {
+          evento.preventDefault();
+          selecionar(evento.key === 'ArrowLeft' ? valor - 0.5 : valor);
+        }
       });
     });
     document.querySelector('.estrelas-box').addEventListener('mouseleave', () => pintarEstrelas(notaSelecionada));
     pintarEstrelas(notaSelecionada);
   </script>
-</body>
-</html>
+
+</body></html>
