@@ -7,6 +7,8 @@ from .models import Avaliacao, ConteudoMusical, TipoConteudo, Usuario
 class ErroAvaliacao(ValueError):
     """Erro de regra de negócio no módulo de avaliações musicais."""
 
+def _calcular_media(avaliacoes):
+    return round(sum(item.nota for item in avaliacoes) / len(avaliacoes), 2)
 
 class ServicoAvaliacao:
     """Serviço responsável por registrar e consultar avaliações musicais.
@@ -66,8 +68,7 @@ class ServicoAvaliacao:
             if item.id_conteudo_musical == conteudo.id_externo
             and item.tipo_conteudo == conteudo.tipo
         ]
-        soma = sum(item.nota for item in avaliacoes_conteudo)
-        media = round(soma / len(avaliacoes_conteudo), 2)
+        media = _calcular_media(avaliacoes_conteudo)
 
         return {
             "avaliacao": avaliacao,
@@ -91,8 +92,7 @@ class ServicoAvaliacao:
         if not avaliacoes_conteudo:
             return 0.0
 
-        soma = sum(item.nota for item in avaliacoes_conteudo)
-        return round(soma / len(avaliacoes_conteudo), 2)
+        return _calcular_media(avaliacoes_conteudo)
 
     def listar_avaliacoes_usuario(self, id_usuario: int) -> List[Avaliacao]:
         return [item for item in self._avaliacoes if item.id_usuario == id_usuario]
