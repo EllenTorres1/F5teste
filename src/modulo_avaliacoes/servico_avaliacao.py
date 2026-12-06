@@ -10,6 +10,14 @@ class ErroAvaliacao(ValueError):
 def _calcular_media(avaliacoes):
     return round(sum(item.nota for item in avaliacoes) / len(avaliacoes), 2)
 
+def _validar_nota(nota: float) -> None:
+    if not isinstance(nota, (int, float)) or isinstance(nota, bool):
+        raise ErroAvaliacao("A nota deve ser numérica.")
+    if nota < 0.5 or nota > 5.0:
+        raise ErroAvaliacao("A nota deve estar entre 0,5 e 5,0 estrelas.")
+    if round(nota * 2) != nota * 2:
+        raise ErroAvaliacao("A nota deve utilizar intervalos de 0,5 estrela.")
+
 class ServicoAvaliacao:
     """Serviço responsável por registrar e consultar avaliações musicais.
 
@@ -18,14 +26,6 @@ class ServicoAvaliacao:
 
     def __init__(self) -> None:
         self._avaliacoes: List[Avaliacao] = []
-
-    def _validar_nota(self, nota: float) -> None:
-        if not isinstance(nota, (int, float)) or isinstance(nota, bool):
-            raise ErroAvaliacao("A nota deve ser numérica.")
-        if nota < 0.5 or nota > 5.0:
-            raise ErroAvaliacao("A nota deve estar entre 0,5 e 5,0 estrelas.")
-        if round(nota * 2) != nota * 2:
-            raise ErroAvaliacao("A nota deve utilizar intervalos de 0,5 estrela.")
 
     def registrar_avaliacao(
         self,
@@ -42,7 +42,7 @@ class ServicoAvaliacao:
         if conteudo is None or not conteudo.id_externo.strip() or not conteudo.nome.strip():
             raise ErroAvaliacao("Conteúdo musical inválido para avaliação.")
 
-        self._validar_nota(nota)
+        _validar_nota(nota)
 
         titulo_limpo = titulo_resenha.strip() if titulo_resenha else None
         texto_limpo = texto_resenha.strip() if texto_resenha else None
